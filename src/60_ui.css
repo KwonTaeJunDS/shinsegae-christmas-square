@@ -1,0 +1,39 @@
+/* 60_ui.css -- 코드 패널, HUD, 전용 커서, 대기 안내 */
+.ui-panel { position: fixed; right: 0; top: 0; width: 25%; height: 100%; display: flex; flex-direction: column;
+  background: #14161d; border-left: 2px solid #2a2e3a; color: #cdd3e0; z-index: 5; overflow: hidden;
+  font-family: SQMono, monospace; }
+body.hud-off .ui-panel, body.hud-off .ui-hud, body.hud-off .ui-hint { display: none !important; }
+.ui-tabs { flex: none; display: flex; align-items: center; gap: 0.7vw; padding: 0 0.9vw; height: 2.6vw; min-height: 26px;
+  background: #0f1117; border-bottom: 1px solid #2a2e3a; font-size: clamp(11px, 0.85vw, 24px); white-space: nowrap; overflow: hidden; }
+.ui-lang { color: #1b1d25; background: #e8c468; padding: 0.1vw 0.4vw; border-radius: 3px; font-weight: bold; }
+.ui-title { color: #e6e9f2; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; }
+.ui-run { color: #8a90a2; flex: none; }
+.ui-run.on { color: #7fe39a; }
+.ui-view { flex: 1 1 auto; position: relative; overflow: hidden; }
+.ui-code { counter-reset: ln; padding: 0.8vw 0.5vw 2vw 0; font-size: clamp(8px, 0.62vw, 26px); line-height: 1.55; white-space: pre; will-change: transform; }
+.ui-code.scroll { animation: ui-scroll var(--dur, 40s) ease-in-out infinite alternate; }
+@keyframes ui-scroll { 0%, 8% { transform: translateY(0); } 92%, 100% { transform: translateY(var(--dy, 0)); } }
+.ui-code .l { counter-increment: ln; padding-left: 3.1em; position: relative; }
+.ui-code .l::before { content: counter(ln); position: absolute; left: 0; width: 2.3em; text-align: right; color: #565c6e; }
+.ui-code i { font-style: normal; }
+.ui-code .tc { color: #6a7a90; }
+.ui-code .ts { color: #a5d6a0; }
+.ui-code .tn { color: #f2a65a; }
+.ui-code .tk { color: #c792ea; }
+
+.ui-hud { position: fixed; left: 1vw; bottom: 1vw; margin: 0; z-index: 5; pointer-events: none;
+  font-family: SQMono, monospace; font-size: clamp(11px, 0.85vw, 24px); line-height: 1.45; color: #f3e9d2;
+  background: rgba(5, 7, 15, 0.55); padding: 0.5vw 0.8vw; border-left: 3px solid #e8c468;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.9); }
+.ui-hint { position: fixed; left: 37.5%; bottom: 3vw; transform: translateX(-50%); z-index: 5; pointer-events: none; display: none;
+  font-family: SQMono, monospace; font-size: clamp(12px, 1vw, 28px); letter-spacing: 0.15em; color: #f6dc9a;
+  text-shadow: 0 0 10px rgba(246, 220, 154, 0.7); animation: ui-pulse 2.4s ease-in-out infinite; }
+body.ui-idle .ui-hint { display: block; }
+@keyframes ui-pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+
+#stage, #stage canvas { cursor: none; }
+.ui-cursor { position: fixed; left: 0; top: 0; margin: 0; z-index: 100; pointer-events: none; will-change: transform;
+  font-family: SQMono, monospace; font-weight: bold; font-size: 13px; line-height: 0.62; letter-spacing: -0.02em;
+  color: #fff6dc; text-shadow: 0 0 5px #ffd36b, 0 0 12px #ffb938, 0 0 22px rgba(255, 170, 40, 0.8), 1px 1px 0 #000; }
+.ui-cursor.down { font-size: 19px; line-height: 0.7; color: #ffb938; margin: -35px 0 0 -36px;
+  text-shadow: 0 0 6px #ff7a1a, 0 0 16px #ff5a00, 0 0 30px rgba(255, 90, 0, 0.9), 1px 1px 0 #000; }

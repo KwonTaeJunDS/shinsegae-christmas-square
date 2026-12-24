@@ -1,0 +1,12 @@
+# 로컬 검토 기록(Codex 연동 스크립트 포함)과 참고 사진(제3자 저작물)은 올리지 않는다
+.astra/
+ref/
+.claude/
+
+# 개인 빌드와 작업 캡처 (README에 쓰는 두 장만 올린다)
+tools/_*/
+shots/*
+!shots/m4_t155.png
+!shots/m4_t245.png
+
+node_modules/

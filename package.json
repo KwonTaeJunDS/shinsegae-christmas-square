@@ -1,0 +1,9 @@
+{
+  "name": "shinsegae-christmas-square",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node play.mjs",
+    "build": "node tools/build.mjs --check"
+  }
+}
